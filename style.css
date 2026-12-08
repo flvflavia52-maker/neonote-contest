@@ -325,7 +325,8 @@ section {
   line-height: 1.3;
 }
 
-/* VINYL DISC EFFECT (COME IMMAGINE DI RIFERIMENTO) */
+
+ /* VINYL DISC EFFECT (COME IMMAGINE DI RIFERIMENTO) */
 .vinyl-disc {
   position: absolute;
   top: 50%;
@@ -334,8 +335,9 @@ section {
   width: 128px;
   height: 128px;
   border-radius: 50%;
-  background: radial-gradient(circle, #e5e5e5 0%, #e5e5e5 14%, #111 15%, #1d1d1d 32%, #0c0c0c 48%, #222 65%, #0a0a0a 100%);
-  border: 2px solid #2e2e2e;
+  background: radial-gradient(circle, var(--lime-neon) 0%, var(--lime-neon) 14%, #0d0d0d 15%, #1f1f1f 32%, #0a0a0a 48%, #262626 65%, #050505 100%);
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 0 18px rgba(170, 255, 0, 0.45);
   z-index: 1;
   transition: transform 0.35s ease;
 }
@@ -352,15 +354,15 @@ section {
   background: var(--bg-dark);
 }
 
-/* VOTE CARD CON VIDEO CHE ESCE E DISCO ACCANTO + PIÙ SPAZIO */
+/* VOTE CARD CON SFONDO VERDE NEON DOVE SPORGE IL VINILE */
 .vote-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(115deg, var(--surface-card) 0%, #1d2614 58%, rgba(170, 255, 0, 0.35) 85%, var(--lime-neon) 100%);
+  border: 1px solid rgba(170, 255, 0, 0.45);
   border-radius: 18px;
   padding: 1rem;
   min-width: 285px;
   max-width: 285px;
-  margin-right: 1.2rem; /* Spazio extra per il disco sporgente */
+  margin-right: 1.2rem;
   flex-shrink: 0;
   position: relative;
 }
@@ -375,6 +377,7 @@ section {
   height: 148px;
   margin-bottom: 0.9rem;
 }
+
 
 .video-cover {
   position: relative;
@@ -534,6 +537,39 @@ border: 2px solid var(--bg-dark);
 margin-left: -10px;
 }
 .mini-avatars img:first-child { margin-left: 0; }
+/* BOTTONE VOTA VIOLA NELLE SCHEDE (HOME E CLASSIFICA) */
+.vote-card .btn-lime {
+  background: var(--purple-neon) !important;
+  color: var(--text-white) !important;
+  box-shadow: 0 4px 14px rgba(125, 81, 254, 0.45);
+}
+
+.vote-card .btn-lime:hover {
+  background: #6838f7 !important;
+}
+/* BOTTONE VOTA VIOLA NELLE SCHEDE (HOME E CLASSIFICA) */
+.vote-card .btn-lime {
+  background: var(--purple-neon) !important;
+  color: var(--text-white) !important;
+  box-shadow: 0 4px 14px rgba(125, 81, 254, 0.45);
+}
+
+.vote-card .btn-lime:hover {
+  background: #6838f7 !important;
+}
+
+/* SFONDO SFUMATO VIOLA NEON PER LE SCHEDE CANDIDATI */
+#allCandidatesGrid .card-panel {
+  background: linear-gradient(135deg, var(--surface-card) 0%, #241b3d 55%, rgba(125, 81, 254, 0.38) 85%, rgba(125, 81, 254, 0.85) 100%) !important;
+  border: 1px solid rgba(125, 81, 254, 0.5) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#allCandidatesGrid .card-panel:hover {
+  box-shadow: 0 8px 26px rgba(125, 81, 254, 0.35);
+  border-color: var(--purple-neon) !important;
+}
+
 /* FORMS & TABLES */
 .card-panel {
 background: var(--surface-card);
@@ -578,4 +614,293 @@ margin-bottom: 0.8rem;
 .footer-col a:hover { color: var(--text-white); }
 @media (max-width: 900px) {
 .discover-box, .split-grid, .footer-wrap { grid-template-columns: 1fr; }
+}
+
+/* SFONDO SFUMATO FISSO DURANTE LO SCORRIMENTO */
+body {
+  background-color: #141414 !important;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(125, 81, 254, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(170, 255, 0, 0.20) 0%, transparent 45%),
+    linear-gradient(135deg, #1a1230 0%, #141414 50%, #19210d 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   EFFETTI DINAMICI & ANIMAZIONI NEON
+   ========================================================= */
+
+/* 1. Bagliore pulsante sull'arco del palco in Home */
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 -8px 30px rgba(170, 255, 0, 0.25), 0 0 20px rgba(125, 81, 254, 0.3);
+  }
+  50% {
+    box-shadow: 0 -14px 45px rgba(170, 255, 0, 0.55), 0 0 35px rgba(125, 81, 254, 0.6);
+  }
+}
+
+.hero-arch {
+  animation: neonPulse 4s infinite ease-in-out;
+}
+
+/* 2. Sollevamento fluido e bagliore al passaggio del mouse su tutte le card */
+.card-panel, .vote-card, .event-card, .discover-box {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease !important;
+}
+
+.card-panel:hover, .vote-card:hover, .event-card:hover {
+  transform: translateY(-7px) scale(1.015);
+  box-shadow: 0 14px 32px rgba(125, 81, 254, 0.28), 0 0 18px rgba(170, 255, 0, 0.18);
+  border-color: var(--lime-neon) !important;
+}
+
+/* 3. Zoom morbido sulle foto degli eventi quando ci passi sopra */
+.event-card img {
+  transition: transform 0.5s ease;
+}
+.event-card:hover img {
+  transform: scale(1.08);
+}
+
+/* 4. Effetto pressione e bagliore sui pulsanti */
+.btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(170, 255, 0, 0.35);
+}
+.btn-purple:hover {
+  box-shadow: 0 6px 20px rgba(125, 81, 254, 0.5);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* 5. Animazione d'ingresso allo scorrimento (attivata da data.js) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SPAZIO PIÙ LUNGO TRA LA FRASE E L'IMMAGINE DEL PALCO */
+.hero p {
+  position: relative;
+  z-index: 12;
+  margin-bottom: 3.8rem !important; /* Aumenta lo spazio tra la frase e l'arco */
+}
+
+.hero-cta {
+  position: relative;
+  z-index: 12;
+  margin-top: 0 !important;
+  margin-bottom: -3.6rem !important; /* Mantiene i 3 pulsanti dentro la cima dell'arco senza coprire la frase */
+}
+
+.hero-cta .btn {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+}
+
+.hero-cta .btn-outline {
+  background: rgba(20, 20, 20, 0.88) !important;
+  backdrop-filter: blur(6px);
+}
+
+/* ARCO PALCO CON I 2 FASCI DI LUCE ORIGINALI */
+@keyframes stageMotion {
+  0%, 100% {
+    background-size: 100% auto;
+    background-position: center 45%;
+    box-shadow: 0 -10px 35px rgba(170, 255, 0, 0.35), 0 0 25px rgba(125, 81, 254, 0.35);
+  }
+  50% {
+    background-size: 108% auto;
+    background-position: center 55%;
+    box-shadow: 0 -16px 50px rgba(170, 255, 0, 0.65), 0 0 40px rgba(125, 81, 254, 0.65);
+  }
+}
+
+@keyframes beamLeft {
+  0%, 100% { transform: rotate(-28deg); opacity: 0.55; }
+  50%      { transform: rotate(24deg);  opacity: 0.9; }
+}
+
+@keyframes beamRight {
+  0%, 100% { transform: rotate(28deg);  opacity: 0.55; }
+  50%      { transform: rotate(-24deg); opacity: 0.9; }
+}
+
+.hero-arch {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  max-width: 1140px !important;
+  height: 430px !important;
+  margin: 0 auto;
+  background: #141414 url('foto/palco-hero.jpg') center/cover no-repeat;
+  border-radius: 570px 570px 0 0 !important;
+  border-top: 3px solid var(--lime-neon);
+  border-left: 3px solid var(--purple-neon);
+  border-right: 3px solid var(--lime-neon);
+  animation: stageMotion 7s infinite ease-in-out !important;
+  transition: transform 0.4s ease;
+}
+
+/* FASCIO DI LUCE VIOLA (SINISTRA) */
+.hero-arch::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: 18%;
+  width: 280px;
+  height: 170%;
+  background: linear-gradient(to bottom, rgba(125, 81, 254, 0.75) 0%, rgba(125, 81, 254, 0.18) 55%, transparent 100%);
+  clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+  transform-origin: top center;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  filter: blur(8px);
+  animation: beamLeft 5.5s infinite ease-in-out;
+}
+
+/* FASCIO DI LUCE VERDE LIME (DESTRA) */
+.hero-arch::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: 18%;
+  width: 280px;
+  height: 170%;
+  background: linear-gradient(to bottom, rgba(170, 255, 0, 0.65) 0%, rgba(170, 255, 0, 0.15) 55%, transparent 100%);
+  clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+  transform-origin: top center;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  filter: blur(8px);
+  animation: beamRight 6.2s infinite ease-in-out;
+}
+
+.hero-arch:hover {
+  transform: scale(1.015);
+}
+
+@media (max-width: 768px) {
+  .hero p {
+    margin-bottom: 2.5rem !important;
+  }
+  .hero-cta {
+    margin-bottom: -2.4rem !important;
+  }
+  .hero-arch {
+    height: 290px !important;
+    background-size: cover !important;
+  }
+}
+
+/* =========================================================
+   DINAMISMO AUTOMATICO (VINILE IN ROTAZIONE & RIFLESSI NEON)
+   ========================================================= */
+
+/* VINILE CON RIFLESSI DI LUCE E DETTAGLI PER RENDERNE VISIBILE LA ROTAZIONE */
+.vinyl-disc {
+  position: absolute;
+  top: 50%;
+  right: -34px;
+  transform: translateY(-50%);
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  /* Combinazione di riflessi conici e solchi circolari per far vedere subito che gira */
+  background:
+    conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.28) 0deg,
+      transparent 35deg,
+      transparent 165deg,
+      rgba(170, 255, 0, 0.35) 195deg,
+      transparent 230deg,
+      transparent 360deg
+    ),
+    radial-gradient(
+      circle,
+      var(--lime-neon) 0%,
+      var(--lime-neon) 15%,
+      #0a0a0a 16%,
+      #1f1f1f 28%,
+      #0c0c0c 42%,
+      #262626 56%,
+      #0a0a0a 70%,
+      #1c1c1c 85%,
+      #050505 100%
+    ) !important;
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 0 18px rgba(170, 255, 0, 0.45);
+  z-index: 1;
+}
+
+/* Tacca scura sull'etichetta centrale per rendere evidente il giro */
+.vinyl-disc::before {
+  content: '';
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #141414;
+  z-index: 3;
+}
+
+/* Rotazione continua fluida (più rapida così si nota immediatamente) */
+@keyframes autoVinylSpin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+
+.discover-vinyl-preview .vinyl-disc,
+.vote-card .vinyl-disc {
+  animation: autoVinylSpin 4.5s linear infinite !important;
+}
+
+
+/* 2. Riflesso di luce automatico che attraversa i pass biglietti e i bottoni */
+@keyframes autoShine {
+  0%   { left: -120%; }
+  35%  { left: 140%; }
+  100% { left: 140%; }
+}
+
+.discover-box, .btn-lime, .btn-purple {
+  position: relative;
+  overflow: hidden;
+}
+
+.discover-box::after, .btn-lime::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  animation: autoShine 5s infinite ease-in-out;
 }

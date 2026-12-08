@@ -4,17 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Challenge & Premi Sponsor | neoNote</title>
+  <link rel="icon" type="image/jpeg" href="foto/neoNote.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="nav-wrap">
-    <a href="index.html" class="logo"><span class="logo-mark">M</span> neoNote</a>
+    <a href="index.html" class="logo" style="display:flex; align-items:center; gap:10px;">
+      <img src="foto/neoNote.jpg" alt="neoNote Logo" style="width:42px; height:42px; border-radius:50%; object-fit:cover;">
+      <span>neoNote</span>
+    </a>
     <nav class="nav-links">
       <a href="index.html">Home</a>
       <a href="candidati.html">Candidati</a>
-      <a href="votazioni.html">Votazioni</a>
+      <a href="votazioni.html">Classifica</a>
       <a href="biglietti.html">Biglietti</a>
       <a href="challenge.html" class="active">Challenge</a>
       <a href="galleria.html">Eventi Precedenti</a>
@@ -24,6 +28,7 @@
     <div class="nav-auth" id="navAuthArea"></div>
   </div>
 </header>
+
 
 <main class="container">
   <!-- HERO CHALLENGE & SPONSOR -->
@@ -44,13 +49,16 @@
       <span style="color:var(--text-muted); font-size:0.85rem;">In palio per i vincitori delle 2 Challenge</span>
     </div>
 
-    <div class="grid-2">
+        <div class="grid-2">
       <!-- PREMIO 1: JBL -->
       <div class="card-panel" style="border: 1px solid var(--purple-neon); position: relative;">
+        <div style="width:100%; height:220px; border-radius:14px; overflow:hidden; margin-bottom:1.1rem; border:1px solid rgba(125,81,254,0.35);">
+          <img src="foto/cassa.jpg" alt="Speaker Bluetooth JBL Pulse" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
         <span style="background:var(--purple-neon); color:#fff; font-size:0.72rem; font-weight:700; padding:0.2rem 0.7rem; border-radius:999px;">SPONSOR CHALLENGE #1 • QUIZ MUSICALE</span>
         <h3 style="font-size:1.6rem; margin:0.6rem 0 0.4rem 0;">3x Speaker Bluetooth JBL Pulse</h3>
         <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:1rem;">
-          Forniti da <strong>JBL</strong> per i primi <strong>3 Token estratti</strong> nell'estrazione finale. Dotati di corpo cilindrico illuminato da <strong>LED a 360°</strong> con animazioni reattive ai bassi, in perfetta sintonia con l'identità neon del festival.
+          Forniti da <strong>JBL</strong> per i primi <strong>3 Token estratti</strong> nell'estrazione finale. Dotati di corpo cilindrico illuminato da <strong>LED a 360°</strong> con giochi di luce personalizzabili e audio potente reattivo ai bassi, in perfetta sintonia con l'identità neon del festival.
         </p>
         <div style="background:var(--bg-dark); padding:0.75rem 1rem; border-radius:12px; font-size:0.84rem; color:var(--lime-neon);">
           ★ Regola: Ogni canzone indovinata nel quiz vale <strong>1 Token</strong> per l'estrazione finale.
@@ -59,6 +67,9 @@
 
       <!-- PREMIO 2: RAY-BAN META -->
       <div class="card-panel" style="border: 1px solid var(--lime-neon); position: relative;">
+        <div style="width:100%; height:220px; border-radius:14px; overflow:hidden; margin-bottom:1.1rem; border:1px solid rgba(170,255,0,0.35);">
+          <img src="foto/occhiali.jpg" alt="Occhiali Ray-Ban Meta" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
         <span style="background:var(--lime-neon); color:var(--bg-dark); font-size:0.72rem; font-weight:700; padding:0.2rem 0.7rem; border-radius:999px;">SPONSOR CHALLENGE #2 • SOCIAL CONTEST</span>
         <h3 style="font-size:1.6rem; margin:0.6rem 0 0.4rem 0;">Occhiali Ray-Ban Meta + Pass VIP & Duetto</h3>
         <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:1rem;">
@@ -69,6 +80,7 @@
         </div>
       </div>
     </div>
+
   </section>
 
   <!-- CHALLENGE 1: QUIZ 10 CANZONI (15 SECONDI + SCELTA MULTIPLA) -->

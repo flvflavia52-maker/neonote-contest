@@ -76,7 +76,7 @@ function injectGlobalLayout() {
     const pages = [
       { href: 'index.html', label: 'Home' },
       { href: 'candidati.html', label: 'Candidati' },
-      { href: 'votazioni.html', label: 'Votazioni' },
+      { href: 'votazioni.html', label: 'Classifica' },
       { href: 'biglietti.html', label: 'Biglietti' },
       { href: 'challenge.html', label: 'Challenge' },
       { href: 'galleria.html', label: 'Eventi Precedenti' },
@@ -96,7 +96,10 @@ function injectGlobalLayout() {
   footer.innerHTML = `
     <div class="footer-wrap">
       <div class="footer-col">
-        <div class="logo"><span class="logo-mark">M</span> neoNote®</div>
+        <div class="logo" style="display:flex; align-items:center; gap:10px;">
+  <img src="foto/neoNote.jpg" alt="neoNote Logo" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+  <span>neoNote</span>
+</div>
         <p style="color:var(--lime-neon); font-size:0.84rem; font-weight:700; margin-top:0.6rem;">"NeoNote Turn Up the Neon, Rock the Boat!"</p>
         <p style="color:var(--text-muted); font-size:0.82rem; margin-top:0.4rem;">Roma, Piazza S. Giovanni in Laterano<br>Email: neonotemusiccontest@gmail.com</p>
       </div>
@@ -105,7 +108,7 @@ function injectGlobalLayout() {
         <ul>
           <li><a href="index.html">Home Page</a></li>
           <li><a href="candidati.html">Pagina Candidati</a></li>
-          <li><a href="votazioni.html">Votazioni Candidati</a></li>
+          <li><a href="votazioni.html">Classifica</a></li>
           <li><a href="biglietti.html">Vendita Biglietti</a></li>
         </ul>
       </div>
@@ -129,10 +132,10 @@ function injectGlobalLayout() {
       <div class="footer-col">
         <h4>Community Ufficiale</h4>
         <ul>
-          <li><a href="https://t.me" target="_blank">Canale Telegram ↗</a></li>
-          <li><a href="https://whatsapp.com" target="_blank">Canale WhatsApp ↗</a></li>
-          <li><a href="https://facebook.com" target="_blank">Gruppo Facebook ↗</a></li>
-          <li><a href="https://tiktok.com" target="_blank">TikTok @neonote4 ↗</a></li>
+          <li><a href="https://t.me/+NQBwgEVVpE84NDlk" target="_blank">Canale Telegram ↗</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbDxUZD2v1Irr0lQc72j" target="_blank">Canale WhatsApp ↗</a></li>
+          <li><a href="https://www.facebook.com/people/NeoNote/61596574957034/" target="_blank" rel="noopener noreferrer">Pagina Facebook ↗</a></li>
+          <li><a href="https://www.tiktok.com/@neonote4" target="_blank">TikTok @neonote4 ↗</a></li>
         </ul>
       </div>
     </div>
@@ -142,4 +145,149 @@ function injectGlobalLayout() {
 document.addEventListener('DOMContentLoaded', () => {
   injectGlobalLayout();
   renderNavbarAuth();
+});
+
+/* SCORRIMENTO AUTOMATICO FLUIDO E INFINITO SENZA BLOCCHI */
+function startAutoCarousel(trackId, speed = 1) {
+  const track = document.getElementById(trackId);
+  if (!track) return;
+
+  // Disattiva lo scroll-behavior smooth del CSS durante il movimento automatico
+  track.style.scrollBehavior = 'auto';
+
+  let isPaused = false;
+  let resumeTimer = null;
+  let exactScroll = 0;
+
+  // Pausa al passaggio del mouse o al tocco
+  track.addEventListener('mouseenter', () => { isPaused = true; });
+  track.addEventListener('mouseleave', () => {
+    exactScroll = track.scrollLeft;
+    isPaused = false;
+  });
+  track.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+  track.addEventListener('touchend', () => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      exactScroll = track.scrollLeft;
+      isPaused = false;
+    }, 1500);
+  });
+
+  // Pausa quando si cliccano le frecce ‹ › e riattiva lo scorrimento fluido dopo
+  const wrapper = track.closest('.carousel-wrapper');
+  if (wrapper) {
+    wrapper.querySelectorAll('.arrow-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        isPaused = true;
+        track.style.scrollBehavior = 'smooth';
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => {
+          track.style.scrollBehavior = 'auto';
+          exactScroll = track.scrollLeft;
+          isPaused = false;
+        }, 2000);
+      });
+    });
+  }
+
+  // Avvia dopo che le card sono state generate da index.html
+  setTimeout(() => {
+    if (track.children.length === 0) return;
+
+    // Duplica le card per creare un loop continuo senza scatti
+    track.innerHTML += track.innerHTML;
+    const halfWidth = track.scrollWidth / 2;
+
+    function step() {
+      if (!isPaused) {
+        exactScroll += speed;
+        if (exactScroll >= halfWidth) {
+          exactScroll = 0;
+        }
+        track.scrollLeft = exactScroll;
+      }
+      requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }, 800);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  startAutoCarousel('artistsTrack', 0.8); // Velocità concorrenti
+  startAutoCarousel('votesTrack', 0.5);   // Velocità canzoni / votazioni
+});
+
+/* PLAYER AUDIO MP3 CON BOTTONE PLAY / PAUSA */
+document.addEventListener('DOMContentLoaded', () => {
+  const audio = new Audio('foto/volo.mp3'); // <--- Cambia in 'foto/volo.mp3' se lo metti nella cartella foto
+  audio.loop = true;
+  audio.volume = 0.5;
+
+  let isPlaying = false;
+  let userPaused = false;
+
+  const musicBtn = document.createElement('button');
+  musicBtn.innerHTML = '▶ Play • Volo';
+  musicBtn.style.cssText = `
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9999;
+    background: rgba(20, 20, 20, 0.94);
+    color: var(--lime-neon, #AAFF00);
+    border: 2px solid var(--lime-neon, #AAFF00);
+    border-radius: 999px;
+    padding: 0.7rem 1.3rem;
+    font-family: 'Encode Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(170, 255, 0, 0.45);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+  `;
+  document.body.appendChild(musicBtn);
+
+  function updateUI(playing) {
+    isPlaying = playing;
+    if (playing) {
+      musicBtn.innerHTML = '⏸ Pausa • Volo';
+      musicBtn.style.background = 'var(--purple-neon, #7D51FE)';
+      musicBtn.style.color = '#FFFFFF';
+    } else {
+      musicBtn.innerHTML = '▶ Play • Volo';
+      musicBtn.style.background = 'rgba(20, 20, 20, 0.94)';
+      musicBtn.style.color = 'var(--lime-neon, #AAFF00)';
+    }
+  }
+
+  // Tenta avvio automatico immediato o al primo clic sulla pagina
+  audio.play().then(() => updateUI(true)).catch(() => {
+    const unlock = () => {
+      if (!userPaused && !isPlaying) {
+        audio.play().then(() => updateUI(true)).catch(() => {});
+      }
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('touchstart', unlock);
+    };
+    document.addEventListener('click', unlock);
+    document.addEventListener('touchstart', unlock, { passive: true });
+  });
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isPlaying) {
+      userPaused = true;
+      audio.pause();
+      updateUI(false);
+    } else {
+      userPaused = false;
+      audio.play().then(() => updateUI(true));
+    }
+  });
 });

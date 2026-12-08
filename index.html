@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="it">
+<!DOCTYPE html>
+<html lang="it">
 <head>
-  <meta property="og:image" content="https://github.io">
-  <meta name="twitter:image" content="https://github.io">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>neoNote | Home Page</title>
+
+  <!-- ICONA SCHEDA BROWSER (FAVICON) -->
+  <link rel="icon" type="image/jpeg" href="foto/neoNote.jpg">
 
   <!-- BANNER ANTEPRIMA SOCIAL (OPEN GRAPH & TWITTER CARD) -->
   <meta property="og:type" content="website">
@@ -12,27 +16,33 @@
   <meta property="og:title" content="neoNote | Turn Up the Neon, Rock the Boat!">
   <meta property="og:description" content="Vota i 10 artisti emergenti in gara, partecipa alle Fan Challenge JBL e Ray-Ban Meta e prenota i biglietti per la finale live a Roma, Piazza S. Giovanni in Laterano.">
   <meta property="og:url" content="https://github.io">
-  <meta property="og:image" content="https://unsplash.com">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://github.iofoto/neoNote.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="neoNote | Turn Up the Neon, Rock the Boat!">
   <meta name="twitter:description" content="Vota i 10 artisti in gara e vinci premi JBL e Ray-Ban Meta. Finale live a Roma, Piazza S. Giovanni in Laterano!">
-  <meta name="twitter:image" content="https://unsplash.com">
+  <meta name="twitter:image" content="https://github.iofoto/neoNote.jpg">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="nav-wrap">
-    <a href="index.html" class="logo"><span class="logo-mark">M</span> neoNote</a>
-    <nav class="nav-links"></nav>
-    <input type="text" class="nav-search" placeholder="Cerca artista..." onkeyup="if(event.key==='Enter') location.href='candidati.html?q='+this.value">
-    <div class="nav-auth" id="navAuthArea"></div>
+  <div class="nav-wrap" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:12px; max-width:1400px; margin:0 auto; padding:0.7rem 1.2rem;">
+    <a href="index.html" class="logo" style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+      <img src="foto/neoNote.jpg" alt="neoNote Logo" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+      <span>neoNote</span>
+    </a>
+
+    <nav class="nav-links" style="display:flex; align-items:center; gap:14px; flex-wrap:nowrap; white-space:nowrap; font-size:0.88rem;"></nav>
+
+    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+      <input type="text" class="nav-search" style="width:165px; padding:0.45rem 0.85rem; font-size:0.85rem;" placeholder="Cerca artista..." onkeyup="if(event.key==='Enter') location.href='candidati.html?q='+this.value">
+      <div class="nav-auth" id="navAuthArea" style="display:flex; align-items:center; gap:8px; white-space:nowrap;"></div>
+    </div>
   </div>
 </header>
+
 
 <main class="container">
   <section class="hero">
@@ -49,10 +59,10 @@
     <div class="hero-arch"></div>
   </section>
 
-  <section class="discover-box">
-    <div class="discover-vinyl-preview">
-      <img src="https://unsplash.com" alt="Anteprima">
-      <div class="vinyl-disc"></div>
+    <section class="discover-box" style="display:flex; align-items:center; justify-content:center; gap:3.5rem; flex-wrap:wrap;">
+    <div class="discover-vinyl-preview" style="display:flex; align-items:center; justify-content:center; width:190px; height:140px; flex-shrink:0; position:relative;">
+      <img src="foto/cercaStella.jpg" alt="Anteprima neoNote" style="width:135px; height:135px; object-fit:cover; border-radius:22px; display:block; position:relative; z-index:2; margin-right:35px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+      <div class="vinyl-disc" style="position:absolute; right:5px; z-index:1;"></div>
     </div>
     <div>
       <h2>SCOPRI I CANDIDATI</h2>
@@ -154,7 +164,7 @@
     </div>
   </section>
 
-  <section class="split-grid">
+    <section class="split-grid">
     <div>
       <div class="sec-title">
         <h2>GALLERIA EVENTI PRECEDENTI</h2>
@@ -162,14 +172,14 @@
       </div>
       <div class="events-row">
         <a href="galleria.html" class="event-card">
-          <img src="https://unsplash.com" alt="Live Roma">
+          <img src="foto/1.jpg" alt="Live Roma">
           <div class="event-overlay">
             <small style="color:var(--lime-neon);">ROMA • EDIZIONE 2025</small>
             <h4>Live Piazza S. Giovanni</h4>
           </div>
         </a>
         <a href="galleria.html" class="event-card">
-          <img src="https://unsplash.com" alt="Summer Stage">
+          <img src="foto/2.jpg" alt="Summer Stage">
           <div class="event-overlay">
             <small style="color:var(--lime-neon);">SUMMER STAGE</small>
             <h4>Open Air Showcase</h4>
@@ -177,6 +187,7 @@
         </a>
       </div>
     </div>
+
 
         <div>
       <div class="sec-title">
@@ -211,10 +222,10 @@
     <div style="display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap;">
       <h2>È IL MOMENTO DI VOTARE</h2>
       <div class="mini-avatars">
-        <img src="https://unsplash.com" alt="">
-        <img src="https://unsplash.com" alt="">
-        <img src="https://unsplash.com" alt="">
-        <img src="https://unsplash.com" alt="">
+        <img src="foto/genere-pop.jpg" alt="Pop & Synth" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--lime-neon);">
+        <img src="foto/genere-rock.jpg" alt="Indie & Punk" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--purple-neon);">
+        <img src="foto/genere-soul.jpg" alt="Nu-Soul & Folk" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--lime-neon);">
+        <img src="foto/genere-urban.jpg" alt="Urban / Trap" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--purple-neon);">
       </div>
     </div>
     <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
