@@ -97,9 +97,9 @@ function injectGlobalLayout() {
     <div class="footer-wrap">
       <div class="footer-col">
         <div class="logo" style="display:flex; align-items:center; gap:10px;">
-  <img src="foto/neoNote.jpg" alt="neoNote Logo" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
-  <span>neoNote</span>
-</div>
+          <img src="foto/neoNote.jpg" alt="neoNote Logo" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+          <span>neoNote</span>
+        </div>
         <p style="color:var(--lime-neon); font-size:0.84rem; font-weight:700; margin-top:0.6rem;">"NeoNote Turn Up the Neon, Rock the Boat!"</p>
         <p style="color:var(--text-muted); font-size:0.82rem; margin-top:0.4rem;">Roma, Piazza S. Giovanni in Laterano<br>Email: neonotemusiccontest@gmail.com</p>
       </div>
@@ -142,24 +142,17 @@ function injectGlobalLayout() {
   `;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  injectGlobalLayout();
-  renderNavbarAuth();
-});
-
 /* SCORRIMENTO AUTOMATICO FLUIDO E INFINITO SENZA BLOCCHI */
 function startAutoCarousel(trackId, speed = 1) {
   const track = document.getElementById(trackId);
   if (!track) return;
 
-  // Disattiva lo scroll-behavior smooth del CSS durante il movimento automatico
   track.style.scrollBehavior = 'auto';
 
   let isPaused = false;
   let resumeTimer = null;
   let exactScroll = 0;
 
-  // Pausa al passaggio del mouse o al tocco
   track.addEventListener('mouseenter', () => { isPaused = true; });
   track.addEventListener('mouseleave', () => {
     exactScroll = track.scrollLeft;
@@ -174,7 +167,6 @@ function startAutoCarousel(trackId, speed = 1) {
     }, 1500);
   });
 
-  // Pausa quando si cliccano le frecce ‹ › e riattiva lo scorrimento fluido dopo
   const wrapper = track.closest('.carousel-wrapper');
   if (wrapper) {
     wrapper.querySelectorAll('.arrow-btn').forEach(btn => {
@@ -191,11 +183,8 @@ function startAutoCarousel(trackId, speed = 1) {
     });
   }
 
-  // Avvia dopo che le card sono state generate da index.html
   setTimeout(() => {
     if (track.children.length === 0) return;
-
-    // Duplica le card per creare un loop continuo senza scatti
     track.innerHTML += track.innerHTML;
     const halfWidth = track.scrollWidth / 2;
 
@@ -214,80 +203,81 @@ function startAutoCarousel(trackId, speed = 1) {
   }, 800);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  startAutoCarousel('artistsTrack', 0.8); // Velocità concorrenti
-  startAutoCarousel('votesTrack', 0.5);   // Velocità canzoni / votazioni
+/* PLAYER AUDIO HTML5 ("VOLO") CON DOPPIO PERCORSO AUTOMATICO */
+function initNeonMusicPlayer() {
+  const oldBtn = document.getElementById('neonMusicToggle');
+  if (oldBtn) oldBtn.remove();
+
+  const audioEl = document.createElement('audio');
+  audioEl.src = 'foto/volo.mp3';
+  audioEl.loop = true;
+  audioEl.preload = 'auto';
+audioEl.volume = 0.5;
+document.body.appendChild(audioEl);
+let triedFallback = false;
+let isPlaying = false;
+let userPaused = false;
+const musicBtn = document.createElement('button');
+musicBtn.id = 'neonMusicToggle';
+musicBtn.type = 'button';
+musicBtn.innerHTML = '▶ Play • Volo';
+musicBtn.style.cssText = position: fixed; bottom: 22px; right: 22px; z-index: 99999; background: rgba(20, 20, 20, 0.95); color: #AAFF00; border: 2px solid #AAFF00; border-radius: 999px; padding: 0.75rem 1.35rem; font-family: 'Encode Sans', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: 0 0 24px rgba(170, 255, 0, 0.45); display: flex; align-items: center; gap: 8px;;
+document.body.appendChild(musicBtn);
+function setPlayingState(playing) {
+isPlaying = playing;
+if (playing) {
+musicBtn.innerHTML = '⏸ Pausa • Volo';
+  musicBtn.style.background = '#7D51FE';
+musicBtn.style.color = '#FFFFFF';
+} else {
+musicBtn.innerHTML = '▶ Play • Volo';
+musicBtn.style.background = 'rgba(20, 20, 20, 0.95)';
+musicBtn.style.color = '#AAFF00';
+}
+}
+// Se non trova foto/volo.mp3, prova automaticamente volo.mp3 nella cartella principale
+audioEl.addEventListener('error', () => {
+if (!triedFallback) {
+triedFallback = true;
+audioEl.src = 'volo.mp3';
+audioEl.load();
+} else {
+musicBtn.innerHTML = '⚠ File volo.mp3 non trovato';
+musicBtn.style.borderColor = '#ff4d4d';
+musicBtn.style.color = '#ff4d4d';
+}
 });
-
-/* PLAYER AUDIO MP3 CON BOTTONE PLAY / PAUSA */
+function unlockPlay() {
+if (userPaused || isPlaying) return;
+  audioEl.play().then(() => {
+setPlayingState(true);
+['pointerdown', 'click', 'touchstart', 'keydown'].forEach(ev =>
+document.removeEventListener(ev, unlockPlay)
+);
+}).catch(() => {});
+}
+unlockPlay();
+['pointerdown', 'click', 'touchstart', 'keydown'].forEach(ev =>
+document.addEventListener(ev, unlockPlay, { passive: true })
+);
+musicBtn.addEventListener('click', (e) => {
+e.stopPropagation();
+if (isPlaying) {
+userPaused = true;
+audioEl.pause();
+setPlayingState(false);
+  } else {
+userPaused = false;
+audioEl.play()
+.then(() => setPlayingState(true))
+.catch(() => {});
+}
+});
+}
 document.addEventListener('DOMContentLoaded', () => {
-  const audio = new Audio('foto/volo.mp3'); // <--- Cambia in 'foto/volo.mp3' se lo metti nella cartella foto
-  audio.loop = true;
-  audio.volume = 0.5;
-
-  let isPlaying = false;
-  let userPaused = false;
-
-  const musicBtn = document.createElement('button');
-  musicBtn.innerHTML = '▶ Play • Volo';
-  musicBtn.style.cssText = `
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    z-index: 9999;
-    background: rgba(20, 20, 20, 0.94);
-    color: var(--lime-neon, #AAFF00);
-    border: 2px solid var(--lime-neon, #AAFF00);
-    border-radius: 999px;
-    padding: 0.7rem 1.3rem;
-    font-family: 'Encode Sans', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 24px rgba(170, 255, 0, 0.45);
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.25s ease;
-  `;
-  document.body.appendChild(musicBtn);
-
-  function updateUI(playing) {
-    isPlaying = playing;
-    if (playing) {
-      musicBtn.innerHTML = '⏸ Pausa • Volo';
-      musicBtn.style.background = 'var(--purple-neon, #7D51FE)';
-      musicBtn.style.color = '#FFFFFF';
-    } else {
-      musicBtn.innerHTML = '▶ Play • Volo';
-      musicBtn.style.background = 'rgba(20, 20, 20, 0.94)';
-      musicBtn.style.color = 'var(--lime-neon, #AAFF00)';
-    }
-  }
-
-  // Tenta avvio automatico immediato o al primo clic sulla pagina
-  audio.play().then(() => updateUI(true)).catch(() => {
-    const unlock = () => {
-      if (!userPaused && !isPlaying) {
-        audio.play().then(() => updateUI(true)).catch(() => {});
-      }
-      document.removeEventListener('click', unlock);
-      document.removeEventListener('touchstart', unlock);
-    };
-    document.addEventListener('click', unlock);
-    document.addEventListener('touchstart', unlock, { passive: true });
-  });
-
-  musicBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (isPlaying) {
-      userPaused = true;
-      audio.pause();
-      updateUI(false);
-    } else {
-      userPaused = false;
-      audio.play().then(() => updateUI(true));
-    }
-  });
+injectGlobalLayout();
+renderNavbarAuth();
+startAutoCarousel('artistsTrack', 0.8);
+startAutoCarousel('votesTrack', 1.1);
+initNeonMusicPlayer();
 });
