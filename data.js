@@ -33,15 +33,9 @@ function renderNavbarAuth() {
   if (!box) return;
   const user = getCurrentUser();
   if (user) {
-    box.innerHTML = `
-      <span style="font-size:0.82rem; color:var(--lime-neon); font-weight:600;">● ${user.nome}</span>
-      <button onclick="logoutUser()" class="btn btn-outline">Logout</button>
-    `;
+    box.innerHTML = `<span style="font-size:0.82rem; color:var(--lime-neon); font-weight:600;">● ${user.nome}</span><button onclick="logoutUser()" class="btn btn-outline">Logout</button>`;
   } else {
-    box.innerHTML = `
-      <a href="registrazione.html?tab=login" class="btn btn-purple">Login</a>
-      <a href="registrazione.html?tab=utente" class="btn btn-lime">Sign up</a>
-    `;
+    box.innerHTML = `<a href="registrazione.html?tab=login" class="btn btn-purple">Login</a><a href="registrazione.html?tab=utente" class="btn btn-lime">Sign up</a>`;
   }
 }
 
@@ -83,9 +77,7 @@ function injectGlobalLayout() {
       { href: 'regolamento.html', label: 'Regolamento & Video' },
       { href: 'legale.html', label: 'Info & Contatti' }
     ];
-    nav.innerHTML = pages.map(p =>
-      `<a href="${p.href}" class="${current === p.href ? 'active' : ''}">${p.label}</a>`
-    ).join('');
+    nav.innerHTML = pages.map(p => `<a href="${p.href}" class="${current === p.href ? 'active' : ''}">${p.label}</a>`).join('');
   }
 
   let footer = document.querySelector('footer');
@@ -142,29 +134,18 @@ function injectGlobalLayout() {
   `;
 }
 
-/* SCORRIMENTO AUTOMATICO FLUIDO E INFINITO SENZA BLOCCHI */
 function startAutoCarousel(trackId, speed = 1) {
   const track = document.getElementById(trackId);
   if (!track) return;
-
   track.style.scrollBehavior = 'auto';
-
-  let isPaused = false;
-  let resumeTimer = null;
-  let exactScroll = 0;
+  let isPaused = false, resumeTimer = null, exactScroll = 0;
 
   track.addEventListener('mouseenter', () => { isPaused = true; });
-  track.addEventListener('mouseleave', () => {
-    exactScroll = track.scrollLeft;
-    isPaused = false;
-  });
+  track.addEventListener('mouseleave', () => { exactScroll = track.scrollLeft; isPaused = false; });
   track.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
   track.addEventListener('touchend', () => {
     clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(() => {
-      exactScroll = track.scrollLeft;
-      isPaused = false;
-    }, 1500);
+    resumeTimer = setTimeout(() => { exactScroll = track.scrollLeft; isPaused = false; }, 1500);
   });
 
   const wrapper = track.closest('.carousel-wrapper');
@@ -174,11 +155,7 @@ function startAutoCarousel(trackId, speed = 1) {
         isPaused = true;
         track.style.scrollBehavior = 'smooth';
         clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(() => {
-          track.style.scrollBehavior = 'auto';
-          exactScroll = track.scrollLeft;
-          isPaused = false;
-        }, 2000);
+        resumeTimer = setTimeout(() => { track.style.scrollBehavior = 'auto'; exactScroll = track.scrollLeft; isPaused = false; }, 2000);
       });
     });
   }
@@ -187,23 +164,18 @@ function startAutoCarousel(trackId, speed = 1) {
     if (track.children.length === 0) return;
     track.innerHTML += track.innerHTML;
     const halfWidth = track.scrollWidth / 2;
-
     function step() {
       if (!isPaused) {
         exactScroll += speed;
-        if (exactScroll >= halfWidth) {
-          exactScroll = 0;
-        }
+        if (exactScroll >= halfWidth) exactScroll = 0;
         track.scrollLeft = exactScroll;
       }
       requestAnimationFrame(step);
     }
-
     requestAnimationFrame(step);
   }, 800);
 }
 
-/* PLAYER AUDIO HTML5 ("VOLO") CON DOPPIO PERCORSO AUTOMATICO */
 function initNeonMusicPlayer() {
   const oldBtn = document.getElementById('neonMusicToggle');
   if (oldBtn) oldBtn.remove();
@@ -212,30 +184,23 @@ function initNeonMusicPlayer() {
   audioEl.src = 'foto/volo.mp3';
   audioEl.loop = true;
   audioEl.preload = 'auto';
-audioEl.volume = 0.5;
-document.body.appendChild(audioEl);
-let triedFallback = false;
-let isPlaying = false;
-let userPaused = false;
-const musicBtn = document.createElement('button');
-musicBtn.id = 'neonMusicToggle';
-musicBtn.type = 'button';
-musicBtn.innerHTML = '▶ Play • Volo';
-musicBtn.style.cssText = position: fixed; bottom: 22px; right: 22px; z-index: 99999; background: rgba(20, 20, 20, 0.95); color: #AAFF00; border: 2px solid #AAFF00; border-radius: 999px; padding: 0.75rem 1.35rem; font-family: 'Encode Sans', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: 0 0 24px rgba(170, 255, 0, 0.45); display: flex; align-items: center; gap: 8px;;
+  audioEl.volume = 0.5;
+  document.body.appendChild(audioEl);
+
+  let triedFallback = false, isPlaying = false, userPaused = false;
+
+  const musicBtn = document.createElement('button');
+  musicBtn.id = 'neonMusicToggle';
+  musicBtn.type = 'button';
+  musicBtn.innerHTML = '▶ Play • Volo';
+musicBtn.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:99999;background:rgba(20,20,20,0.95);color:#AAFF00;border:2px solid #AAFF00;border-radius:999px;padding:0.75rem 1.35rem;font-family:"Encode Sans",sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;box-shadow:0 0 24px rgba(170,255,0,0.45);display:flex;align-items:center;gap:8px;';
 document.body.appendChild(musicBtn);
 function setPlayingState(playing) {
 isPlaying = playing;
-if (playing) {
-musicBtn.innerHTML = '⏸ Pausa • Volo';
-  musicBtn.style.background = '#7D51FE';
-musicBtn.style.color = '#FFFFFF';
-} else {
-musicBtn.innerHTML = '▶ Play • Volo';
-musicBtn.style.background = 'rgba(20, 20, 20, 0.95)';
-musicBtn.style.color = '#AAFF00';
+musicBtn.innerHTML = playing ? '⏸ Pausa • Volo' : '▶ Play • Volo';
+musicBtn.style.background = playing ? '#7D51FE' : 'rgba(20,20,20,0.95)';
+musicBtn.style.color = playing ? '#FFFFFF' : '#AAFF00';
 }
-}
-// Se non trova foto/volo.mp3, prova automaticamente volo.mp3 nella cartella principale
 audioEl.addEventListener('error', () => {
 if (!triedFallback) {
 triedFallback = true;
@@ -249,28 +214,22 @@ musicBtn.style.color = '#ff4d4d';
 });
 function unlockPlay() {
 if (userPaused || isPlaying) return;
-  audioEl.play().then(() => {
+audioEl.play().then(() => {
 setPlayingState(true);
-['pointerdown', 'click', 'touchstart', 'keydown'].forEach(ev =>
-document.removeEventListener(ev, unlockPlay)
-);
+['pointerdown', 'click', 'touchstart', 'keydown'].forEach(ev => document.removeEventListener(ev, unlockPlay));
 }).catch(() => {});
 }
 unlockPlay();
-['pointerdown', 'click', 'touchstart', 'keydown'].forEach(ev =>
-document.addEventListener(ev, unlockPlay, { passive: true })
-);
+['pointerdown', 'click', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, unlockPlay, { passive: true }));
 musicBtn.addEventListener('click', (e) => {
 e.stopPropagation();
 if (isPlaying) {
 userPaused = true;
 audioEl.pause();
 setPlayingState(false);
-  } else {
+} else {
 userPaused = false;
-audioEl.play()
-.then(() => setPlayingState(true))
-.catch(() => {});
+audioEl.play().then(() => setPlayingState(true)).catch(() => {});
 }
 });
 }
